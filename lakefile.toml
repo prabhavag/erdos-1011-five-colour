@@ -1,0 +1,71 @@
+name = "erdos1011_five_colour"
+version = "0.1.0"
+defaultTargets = ["Erdos1011Ge47"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Erdos1011Ge47"
+
+[[lean_lib]]
+name = "Erdos1011R5KernelLean4Web"
+srcDir = "Vendor"
+
+[[lean_lib]]
+name = "FormalConjecturesForMathlib"
+srcDir = "Vendor"
+
+[[lean_lib]]
+name = "ProofModules"
+srcDir = "Proof"
+roots = [
+  "BinomialCertificate",
+  "BinomialPacking",
+  "BinomialRows",
+  "CycleExterior",
+  "CycleExteriorTwo",
+  "CycleIncidence",
+  "CycleIndependent",
+  "EightDenseCatalogue",
+  "EightHeptagon",
+  "EightModelEdges",
+  "EightModels",
+  "EightRepresentation",
+  "EightSparse",
+  "ExteriorBudget",
+  "From47",
+  "Lower",
+  "Packing",
+  "PackingMasks",
+  "PackingSurplus",
+  "PullSupports",
+  "RainbowFamilies",
+  "RainbowPull",
+  "ResidualColoring",
+  "ResidualPricing",
+  "SevenConclusion",
+  "SevenDense",
+  "SevenModels",
+  "SevenPentagon",
+  "SevenRainbow",
+  "SevenRainbowData",
+  "SevenReduction",
+  "TenPentagon",
+  "Thresholds",
+  "Uniform8C7",
+  "Uniform8C7Checked",
+  "UniformEightFive",
+  "UniformEightFiveGraph",
+  "UniformMasks",
+  "UniformPacking",
+  "UniformRows",
+  "Upper74",
+  "UpperInterval",
+  "UpperLarge",
+  "UpperOddCycle",
+  "UpperPentagon",
+  "UpperReduction"
+]
