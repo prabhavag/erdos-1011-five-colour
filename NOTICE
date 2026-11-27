@@ -15,6 +15,7 @@ extremal reduction and finite support bounds used in this extension.
 The Formal Conjectures Authors, Formal Conjectures
 https://github.com/google-deepmind/formal-conjectures/pull/8398
 Source revision 2cc4aad62c1a126b69d5b652439d2e538fca5b92.
+https://github.com/prabhavag/formal-conjectures/tree/2cc4aad62c1a126b69d5b652439d2e538fca5b92
 Vendor/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Mycielski.lean is
 the unchanged source FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Mycielski.lean.
 SHA-256 982d2599ebaa9ac542afe00a394d4c11651a26716fdf26e1a9673be9d43ec63c.
