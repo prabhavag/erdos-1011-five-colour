@@ -17,6 +17,7 @@ srcDir = "Vendor"
 [[lean_lib]]
 name = "FormalConjecturesForMathlib"
 srcDir = "Vendor"
+roots = ["FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski"]
 
 [[lean_lib]]
 name = "ProofModules"
