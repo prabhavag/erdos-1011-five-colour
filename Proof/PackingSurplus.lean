@@ -1,8 +1,12 @@
-import Erdos1011R5KernelLean4Web
-import Packing
+module
+
+public import R5Kernel.Parts.M021
+public import Packing
 
 /-! Applying tight-support packing bounds to the support surplus in Kenta Kitamura's
 extremal-edge reduction for Erdős problem 1011 (commit `c1a089d`). -/
+
+@[expose] public section
 
 namespace Erdos1011.Packing
 

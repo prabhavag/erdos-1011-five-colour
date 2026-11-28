@@ -1,6 +1,8 @@
-import ResidualColoring
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import ResidualColoring
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Data.Fin.VecNotation
 
 /-!
 # Dense seven-vertex residuals containing a pentagon
@@ -9,6 +11,8 @@ A triangle-free seven-vertex residual containing a pentagon has at most
 eight edges if the ambient graph requires five colours. A labelled pentagon
 is induced. The remaining eleven adjacency bits determine the residual.
 -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension.SevenDense
 

@@ -1,6 +1,10 @@
-import Thresholds
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski
-import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+public import Thresholds
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski
+public import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
 
 /-!
 # A lower bound for the five-colour triangle-forcing threshold
@@ -10,6 +14,8 @@ Duplicating two adjacent vertices of degrees 11 and 6 gives a triangle-free
 five-chromatic graph with $\lfloor(n-6)^2/4\rfloor+5$ edges.
 See also [K. Kitamura's construction](https://github.com/KitaKen1/erdos-1011-lean/blob/c1a089df40579aa3cb1dc3f22c588834691d7176/lean-r5/R5Kernel/Parts/M003.lean).
 -/
+
+@[expose] public section
 
 namespace Erdos1011.Five
 open SimpleGraph

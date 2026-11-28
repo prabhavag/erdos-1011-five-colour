@@ -1,18 +1,22 @@
-import EightModels
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Combinatorics.SimpleGraph.DegreeSum
-import Mathlib.Tactic.NormNum
+module
+
+public import EightModels
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+public import Mathlib.Tactic.NormNum
 
 /-! # Counting the edges of an eight-vertex pentagon extension -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension.EightModels
 open SimpleGraph
 
-private def bit (m i : ℕ) : ℕ := if m.testBit i then 1 else 0
+def bit (m i : ℕ) : ℕ := if m.testBit i then 1 else 0
 
-private def weightThree (m : ℕ) := bit m 0 + bit m 1 + bit m 2
+def weightThree (m : ℕ) := bit m 0 + bit m 1 + bit m 2
 
-private def weightFive (m : ℕ) := weightThree m + bit m 3 + bit m 4
+def weightFive (m : ℕ) := weightThree m + bit m 3 + bit m 4
 
 /-- Five cycle edges, three sets of neighbours on the pentagon, and the three possible
 edges between its remaining vertices. -/

@@ -1,4 +1,6 @@
-import Erdos1011R5KernelLean4Web
+module
+
+public import R5Kernel.Probes.CycleSurplusBridge
 
 /-!
 # Transporting a bound on residual support families
@@ -7,6 +9,8 @@ This uses the support pullback and degree compatibility lemmas from Kenta
 Kitamura's Erdős 1011 project. Each pulled-back family consists of
 independent subsets of the actual residual graph.
 -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension
 

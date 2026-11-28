@@ -1,8 +1,12 @@
-import UniformPacking
-import PackingMasks
-import UniformRows
+module
+
+public import UniformPacking
+public import PackingMasks
+public import UniformRows
 
 /-! A numerical checker for uniform prices on any labelled residual cycle. -/
+
+@[expose] public section
 
 namespace Erdos1011.Packing.Uniform
 

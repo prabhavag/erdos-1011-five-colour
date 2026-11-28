@@ -1,6 +1,8 @@
-import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Tactic
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Tactic
 
 /-!
 # Colouring exclusions for seven-vertex residuals
@@ -9,6 +11,8 @@ A three-colouring of the residual graph extends to a four-colouring of the
 whole graph if every independent subset of the residual misses a colour. A
 finite witness checks this condition by testing one vertex of each colour.
 -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension
 
@@ -32,11 +36,11 @@ theorem colorable_of_missing {V ι : Type*} (G : SimpleGraph V) (A B : Set V)
   by_cases va : v ∈ A <;> by_cases wa : w ∈ A
   · exact (hA va wa hvw.ne hvw).elim
   · by_cases wb : w ∈ B
-    · simpa only [color, dif_pos va, dif_neg wa, dif_pos wb] using (Fin.castSucc_ne_last _).symm
-    · simpa only [color, dif_pos va, dif_neg wa, dif_neg wb] using (Fin.castSucc_ne_last _).symm
+    · simpa only [color, dite_eq_left va, dite_eq_right wa, dite_eq_left wb] using (Fin.castSucc_ne_last _).symm
+    · simpa only [color, dite_eq_left va, dite_eq_right wa, dite_eq_right wb] using (Fin.castSucc_ne_last _).symm
   · by_cases vb : v ∈ B
-    · simpa only [color, dif_neg va, dif_pos wa, dif_pos vb] using Fin.castSucc_ne_last _
-    · simpa only [color, dif_neg va, dif_pos wa, dif_neg vb] using Fin.castSucc_ne_last _
+    · simpa only [color, dite_eq_right va, dite_eq_left wa, dite_eq_left vb] using Fin.castSucc_ne_last _
+    · simpa only [color, dite_eq_right va, dite_eq_left wa, dite_eq_right vb] using Fin.castSucc_ne_last _
   · by_cases vb : v ∈ B <;> by_cases wb : w ∈ B
     · exact (hB vb wb hvw.ne hvw).elim
     · simpa [color, va, wa, vb, wb] using

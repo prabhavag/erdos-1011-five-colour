@@ -1,8 +1,12 @@
-import UniformRows
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.FinCases
+module
+
+public import UniformRows
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Tactic.FinCases
 
 /-! Numerical uniform-price certificate for the five-cycle and three isolated vertices. -/
+
+@[expose] public section
 
 namespace Erdos1011.Packing.Uniform.EightFive
 
@@ -14,7 +18,7 @@ def items : List ℕ :=
 
 abbrev weight := weight8
 
-private def costs : Array ℕ :=
+def costs : Array ℕ :=
   #[0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 170, 10, 0, 0, 0, 0, 153, 137, 10, 0, 0, 0,
     136, 136, 104, 9, 0, 0, 102, 104, 104, 56, 8, 0, 68, 70, 72, 40, 8, 0, 51, 53, 54, 40, 8, 0, 34,
     36, 38, 38, 8]

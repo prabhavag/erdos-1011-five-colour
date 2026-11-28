@@ -1,8 +1,11 @@
-import BinomialCertificate
-import BinomialPacking
-import CycleExterior
-import ResidualPricing
-import UpperOddCycle
+module
+
+meta import R5Kernel.Audit
+public import BinomialCertificate
+public import BinomialPacking
+public import CycleExterior
+public import ResidualPricing
+public import UpperOddCycle
 
 /-!
 # Upper bounds from the exterior of a labelled residual cycle
@@ -11,6 +14,8 @@ At orders 48 and 49 the tabulated binomial prices suffice for residuals on nine
 or ten vertices after accounting for edges outside a cycle. The degree sum excludes
 eleven vertices at those orders. The same split works up to order 79.
 -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension
 open SimpleGraph
@@ -63,7 +68,7 @@ for a single ten-vertex pentagon bound at 47. -/
 theorem upper_47_of_pentagon_exception {n : ℕ} (hn : 47 ≤ n) (hn' : n ≤ 79)
     (exception : n = 47 → TenPentagonException)
     {G : SimpleGraph (Fin n)} {u v : Fin n} (hG : HighExtremal 5 n G) (huv : G.Adj u v)
-    (hD : ∀ H a b, HighExtremalEdgePairs 5 n (H, (a, b)) →
+    (hD : ∀ H a b, (H, (a, b)) ∈ HighExtremalEdgePairs 5 n →
       degreeSumPair (H, (a, b)) ≤ degreeSumPair (G, (u, v)))
     (hA : DistinctSupportsOn G u v (edgeSideASet G u v))
     (hB : DistinctSupportsOn G u v (edgeSideBSet G u v))
@@ -138,7 +143,7 @@ run_cmd R5Kernel.checkStandardAxioms ``upper_47_of_pentagon_exception
 /-- Binomial prices with a cardinality cap handle every larger residual from order 48. -/
 theorem upper_of_exterior_budgets {n : ℕ} (hn : 48 ≤ n) (hn' : n ≤ 79)
     {G : SimpleGraph (Fin n)} {u v : Fin n} (hG : HighExtremal 5 n G) (huv : G.Adj u v)
-    (hD : ∀ H a b, HighExtremalEdgePairs 5 n (H, (a, b)) →
+    (hD : ∀ H a b, (H, (a, b)) ∈ HighExtremalEdgePairs 5 n →
       degreeSumPair (H, (a, b)) ≤ degreeSumPair (G, (u, v)))
     (hA : DistinctSupportsOn G u v (edgeSideASet G u v))
     (hB : DistinctSupportsOn G u v (edgeSideBSet G u v))

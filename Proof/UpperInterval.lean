@@ -1,94 +1,88 @@
-import Erdos1011R5KernelLean4Web
-import UpperLarge
-import SevenDense
-import Lower
+module
 
-/-!
-# The exact five-colour threshold from 76 through 79 vertices
+meta import R5Kernel.Audit
 
-The size-seven pentagon bound uses explicit colourings. The other finite
-support bounds used here are proved in Kenta Kitamura's Erdős 1011 project.
+public import Lower
+public import SevenConclusion
+public import UpperOddCycle
+public import BinomialPacking
+public import BinomialCertificate
+public import CycleIndependent
+public import UniformEightFiveGraph
+public import Uniform8C7
+
+/-! # A uniform bound from order seventy-six
+
+The same residual certificates used at smaller orders give a fixed bound for
+each residual size. The available edge margin increases with the ambient order.
 -/
+
+@[expose] public section
 
 namespace Erdos1011.Five
 
-open SimpleGraph
+private def largeAllowance (s : ℕ) : ℕ :=
+  if s = 7 then 21 else if s = 8 then 50 else kernelMantelBudget s + 83
 
-private theorem upper_seven {n : ℕ} (hn : 76 ≤ n) (hn' : n ≤ 79)
-    {H : SimpleGraph (Fin n)} {u v : Fin n}
-    (hH : HighExtremal 5 n H) (huv : H.Adj u v)
-    (hD : ∀ K a b, HighExtremalEdgePairs 5 n (K, (a, b)) →
-      degreeSumPair (K, (a, b)) ≤ degreeSumPair (H, (u, v)))
-    (hA : DistinctSupportsOn H u v (edgeSideASet H u v))
-    (hB : DistinctSupportsOn H u v (edgeSideBSet H u v))
-    (hs : (residualSet H u v).ncard = 7) :
-    edgeCount H ≤ (n - 6) ^ 2 / 4 + 5 := by
+private theorem room {n s : ℕ} (hn : 76 ≤ n) (hs : 7 ≤ s) (ht : s ≤ 11) :
+    (n-s)^2/4 + largeAllowance s ≤ (n-6)^2/4 + 5 := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn
+  interval_cases s <;> norm_num [largeAllowance, kernelMantelBudget, Nat.add_sub_assoc,
+    Nat.add_comm 76 k] <;> ring_nf <;> omega
+
+private theorem binomial_le_83 {s ℓ : ℕ} (hs : 9 ≤ s) (ht : s ≤ 11) (hl : 5 ≤ ℓ)
+    (hlt : ℓ ≤ s) (odd : Odd ℓ) : Packing.Uniform.binomialBudget s ℓ ≤ 83 := by
+  have table : ∀ i : Fin 3, ∀ j : Fin 4,
+      Packing.Uniform.binomialBudget (9+i.val) (5+2*j.val) ≤ 83 := by decide
+  obtain ⟨a, ha⟩ := odd
+  have t := table ⟨s-9, by omega⟩ ⟨a-2, by omega⟩
+  dsimp only at t
+  rwa [show 9 + (s-9) = s by omega, show 5 + 2*(a-2) = ℓ by omega] at t
+
+/-- For every order at least 76 the local bounds for each residual size suffice. -/
+theorem exact_ge76 {n : ℕ} (hn : 76 ≤ n) :
+    IsLeast (thresholds 5 n) ((n-6)^2/4+6) := by
   classical
-  let : DecidableRel H.Adj := Classical.decRel _
-  obtain ⟨ℓ, hl, hr, ho, f, hf, hAdj⟩ := kernel_high_five_spanning_odd_cycle hH.1 huv hs
-  have hcompat := degreeCompatible_of_degree_sum_max hH huv hD hA hB
-  have hnum : (n - 7) ^ 2 / 4 + 40 ≤ (n - 6) ^ 2 / 4 + 5 := by
-    interval_cases n <;> decide
-  obtain ⟨k, hk⟩ := ho
-  obtain rfl | rfl : ℓ = 5 ∨ ℓ = 7 := by omega
-  · have hq := kernel_supportSurplus_le_of_cycle_embedding hH.1.1
-      f hf hAdj hcompat S7C5.supportSurplus_le_32
-    have covered (x : Fin n) (hux : ¬ H.Adj u x) (hvx : ¬ H.Adj v x) : ∃ i, f i = x := by
-      change x ∈ Set.range f
-      rw [hf]
-      exact ⟨fun he => hvx (by simpa only [he] using huv.symm), fun he => hux (by simpa only [he] using huv), hux, hvx⟩
-    have hsmall := Extension.SevenDense.edges_le_eight H hH.1.1 hH.1.2 u v f covered
-      (hAdj (by decide : (Erdos1011.cycleGraph 7 5).Adj 0 1))
-      (hAdj (by decide : (Erdos1011.cycleGraph 7 5).Adj 1 2))
-      (hAdj (by decide : (Erdos1011.cycleGraph 7 5).Adj 2 3))
-      (hAdj (by decide : (Erdos1011.cycleGraph 7 5).Adj 3 4))
-      (hAdj (by decide : (Erdos1011.cycleGraph 7 5).Adj 0 4))
-    have e : H.comap f ≃g H.induce (Set.range f) := (Embedding.comap f H).isoInduceRange
-    have hset : Set.range f = (residualFinset H u v : Set (Fin n)) := by
-      rw [hf]
-      ext x
-      exact mem_residualFinset_iff.symm
-    rw [hset] at e
-    have he : (H.induce (residualFinset H u v : Set (Fin n))).edgeFinset.card ≤ 8 := by
-      rw [← e.card_edgeFinset_eq]
-      exact hsmall
-    have h := upper_of_residual_terms hH huv hA hB he hq
-    rw [hs] at h
-    omega
-  · have hq := kernel_supportSurplus_le_of_cycle_embedding hH.1.1
-      f hf hAdj hcompat S7C7.supportSurplus_le_27
-    have he := kernel_residual_edge_bound_of_triangle_free_card hH.1.1 hs
-    have h := upper_of_residual_terms hH huv hA hB he hq
-    rw [hs, show kernelMantelBudget 7 = 12 by decide] at h
-    omega
-
-/-- From 76 through 79 vertices, the least edge count forcing a triangle in
-a graph of chromatic number at least five is $\lfloor(n-6)^2/4\rfloor+6$. -/
-theorem exact_76_79 {n : ℕ} (hn : 76 ≤ n) (hn' : n ≤ 79) :
-    IsLeast (Erdos1011.thresholds 5 n) ((n - 6) ^ 2 / 4 + 6) := by
   apply (isLeast_iff_edge_bound (n := n) (by omega)).2
-  intro G htri hχ
+  intro G ht hχ
   change edgeCount G ≤ _
   by_contra! hbad
-  obtain ⟨H, u, v, hH, huv, hD, hA, hB, hlo, hhi, hlarge⟩ :=
-    exists_residual_seven_to_eleven_of_counterexample (G := G) ⟨htri, hχ⟩ hbad
-  by_cases hs : (residualSet H u v).ncard = 7
-  · exact hlarge.not_ge (upper_seven hn hn' hH huv hD hA hB hs)
-  · exact hlarge.not_ge (upper_of_residual_eight_to_eleven hn hn' hH huv hD hA hB
-      (by omega) hhi)
-
-run_cmd R5Kernel.checkStandardAxioms ``exact_76_79
-
-/-- The four new orders together with Kitamura's theorem give the threshold
-for every order at least 76. -/
-theorem exact_ge76 {n : ℕ} (hn : 76 ≤ n) :
-    IsLeast (Erdos1011.thresholds 5 n) ((n - 6) ^ 2 / 4 + 6) := by
-  by_cases h80 : 80 ≤ n
-  · apply (isLeast_iff_edge_bound (n := n) (by omega)).2
-    intro G htri hχ
-    have h := verified_r5_upper_ge80_of_s7_shape_auto_and_direct_odd_cycles n h80 G ⟨htri, hχ⟩
-    rwa [fiveCandidate_recenter h80] at h
-  · exact exact_76_79 hn (by omega)
+  obtain ⟨H,u,v,hH,huv,hD,hA,hB,hlo,hhi,hlarge⟩ :=
+    exists_residual_seven_to_eleven_of_counterexample (G := G) ⟨ht,hχ⟩ hbad
+  generalize hs : (residualSet H u v).ncard = s at hlo hhi
+  suffices estimate : edgeCount H ≤ (n-s)^2/4 + largeAllowance s from
+    hlarge.not_ge (estimate.trans (room hn hlo hhi))
+  by_cases seven : s = 7
+  · rcases seven with rfl
+    exact Extension.seven_of_certificate Extension.seven_certificate_21 hH huv hD hA hB hs
+  have comp := degreeCompatible_of_degree_sum_max hH huv hD hA hB
+  obtain ⟨ℓ,hl,hlt,odd,f,onto,cycle⟩ := kernel_high_five_spanning_odd_cycle hH.1 huv hs
+  have edges := kernel_residual_edge_bound_of_triangle_free_card hH.1.1 hs
+  by_cases eight : s = 8
+  · rcases eight with rfl
+    have q : CycleSurplusBound 8 ℓ 34 := by
+      obtain ⟨k,hk⟩ := odd
+      obtain rfl | rfl : ℓ = 5 ∨ ℓ = 7 := by omega
+      · exact fun ha hb hc => Packing.Uniform.EightFive.supportSurplus_le_34 ha hb hc
+      · exact fun ha hb hc => (Packing.Uniform.Uniform8C7.surplus ha hb hc).trans (by decide)
+    have sur := kernel_supportSurplus_le_of_cycle_embedding hH.1.1 f onto cycle comp
+      (fun {A B} ha hb hc => q ha hb hc)
+    have t := upper_of_residual_terms hH huv hA hB edges sur
+    rw [hs] at t
+    change edgeCount H ≤ (n - 8)^2/4 + 16 + 34 at t
+    change edgeCount H ≤ (n - 8)^2/4 + 50
+    omega
+  have nine : 9 ≤ s := by omega
+  have q : CycleSurplusBound s ℓ 83 := by
+    intro A B hA hB hcomp
+    exact (Packing.Uniform.supportSurplus_le_of_binomial_rows hA hB hcomp
+      (fun _ hi => Extension.cycle_support_card_le (by omega) hhi hl hlt odd hi)
+      (Packing.Uniform.certified_binomial_rows nine hhi hl hlt odd)).trans
+        (binomial_le_83 nine hhi hl hlt odd)
+  have sur := kernel_supportSurplus_le_of_cycle_embedding hH.1.1 f onto cycle comp
+    (fun {A B} ha hb hc => q ha hb hc)
+  have t := upper_of_residual_terms hH huv hA hB edges sur
+  simpa only [hs, largeAllowance, ite_eq_right seven, ite_eq_right eight, Nat.add_assoc] using t
 
 run_cmd R5Kernel.checkStandardAxioms ``exact_ge76
 

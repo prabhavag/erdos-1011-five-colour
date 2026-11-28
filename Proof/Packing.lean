@@ -1,10 +1,14 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fin.Tuple.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fin.Tuple.Basic
 
 /-! Certificate bounds for packing distinct independent supports in Erdős problem 1011. -/
+
+@[expose] public section
 
 namespace Erdos1011.Packing
 
@@ -108,7 +112,7 @@ theorem unhit_loads {α β : Type*} [Fintype β] (hit : α → β → Bool) (i :
   have h : ∀ j, hit i j = true → 0 < loads hit (i :: xs) j := by
     intro j hj
     simp [loads, hj]
-  rw [unhit, if_pos h]
+  rw [unhit, ite_eq_left h]
   congr 1
   funext j
   cases hj : hit i j <;> simp [loads, hj]

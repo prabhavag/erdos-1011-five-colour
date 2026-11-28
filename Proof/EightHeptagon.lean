@@ -1,5 +1,7 @@
-import Erdos1011R5KernelLean4Web
-import EightModels
+module
+
+public import R5Kernel.SmallCycleEndpoint
+public import EightModels
 
 /-! # Eight-vertex residuals with a labelled seven-cycle
 
@@ -7,6 +9,8 @@ An internal chord of the seven-cycle creates a triangle or a pentagon.
 For the chordless cycle, the neighbourhood of the eighth vertex determines
 the remaining edges. Each of the 128 neighbourhoods is checked below.
 -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension.EightModels
 open SimpleGraph
@@ -133,8 +137,8 @@ private theorem chordless (H : SimpleGraph (Fin 8)) [DecidableRel H.Adj] (hc : c
 /-- A triangle-free extension of a seven-cycle admits a pentagon labelling or
 is isomorphic to one of the three heptagon entries of the catalogue. -/
 theorem split_heptagon (H : SimpleGraph (Fin 8)) [DecidableRel H.Adj] (ht : H.CliqueFree 3)
-    (hc : c7 ≤ H) :
-    (∃ e : Fin 8 ≃ Fin 8, ∀ i j, c5.Adj i j → H.Adj (e i) (e j)) ∨
+    (hc : Erdos1011.cycleGraph 8 7 ≤ H) :
+    (∃ e : Fin 8 ≃ Fin 8, ∀ i j, (Erdos1011.cycleGraph 8 5).Adj i j → H.Adj (e i) (e j)) ∨
       ∃ (t : Fin 145) (e : Fin 8 ≃ Fin 8), ∀ i j, (core t).Adj i j ↔ H.Adj (e i) (e j) := by
   classical
   by_cases existsChord : ∃ i j : Fin 8, i.val < 7 ∧ j.val < 7 ∧ H.Adj i j ∧ ¬ c7.Adj i j

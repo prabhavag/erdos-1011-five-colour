@@ -1,5 +1,8 @@
-import Erdos1011R5KernelLean4Web
-import CycleIndependent
+module
+
+meta import R5Kernel.Audit
+public import R5Kernel.Parts.M013
+public import CycleIndependent
 
 /-!
 # A residual odd cycle and the vertices outside it
@@ -8,6 +11,8 @@ An exterior edge forces each independent support to omit one exterior vertex.
 If the exterior is edgeless, all edges meet the cycle, and each vertex sees at
 most half the cycle. This applies to any labelled cycle, including a cycle with chords.
 -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension
 open SimpleGraph
@@ -83,7 +88,7 @@ theorem cycle_exterior_dichotomy {s ℓ : ℕ} (hℓ : 2 ≤ ℓ) (hℓs : ℓ �
       intro a ha
       apply Finset.sum_eq_zero
       intro b hb
-      exact if_neg (fun e => extEdge ⟨a, ha, b, hb, e⟩)
+      exact ite_eq_right (fun e => extEdge ⟨a, ha, b, hb, e⟩)
     have d : Disjoint C B := disjoint_compl_right
     have part : C ∪ B = Finset.univ := Finset.union_compl _
     have total := vertexDegree_sum_eq_twice_edgeCount H

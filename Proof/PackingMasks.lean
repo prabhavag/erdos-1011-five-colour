@@ -1,5 +1,8 @@
-import Erdos1011R5KernelLean4Web
-import Packing
+module
+
+public import R5Kernel.Parts.M006
+public import R5Kernel.Probes.S11C5CanonicalDefinitions
+public import Packing
 
 /-!
 # Binary encoding for the support-packing certificate
@@ -7,6 +10,8 @@ import Packing
 Bit $i$ records membership of vertex $i$ in a support. The encoding preserves
 the support weights and intersection counts used in the extremal reduction.
 -/
+
+@[expose] public section
 
 namespace Erdos1011.Packing.Mask
 
@@ -18,7 +23,7 @@ def decode {s : ℕ} (m : Code s) : Finset (Fin s) :=
 @[simp] theorem mem_decode {s : ℕ} {m : Code s} {i : Fin s} :
     i ∈ decode m ↔ m.val.testBit i.val = true := by simp [decode]
 
-private theorem decode_injective (s : ℕ) : Function.Injective (decode (s := s)) := by
+theorem decode_injective (s : ℕ) : Function.Injective (decode (s := s)) := by
   intro m n h
   apply Fin.ext
   apply Nat.eq_of_testBit_eq

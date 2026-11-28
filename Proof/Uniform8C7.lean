@@ -1,5 +1,11 @@
-import UniformMasks
-import Uniform8C7Checked
+module
+
+public import UniformMasks
+public import Uniform8C7Checked
+
+/-! A uniform price bound for an eight-vertex residual containing a seven-cycle. -/
+
+@[expose] public section
 
 namespace Erdos1011.Packing.Uniform.Uniform8C7
 

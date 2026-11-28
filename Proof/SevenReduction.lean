@@ -1,7 +1,11 @@
-import RainbowPull
-import SevenModels
+module
+
+public import RainbowPull
+public import SevenModels
 
 /-! # Reducing the seven-vertex case to eight support-family inequalities -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension
 
@@ -21,7 +25,7 @@ def SevenCertificate (q : ℕ) : Prop :=
 /-- Transfer the numerical certificates to the edge count of the actual graph. -/
 theorem seven_of_certificate {n q : ℕ} (certificate : SevenCertificate q)
     {H : SimpleGraph (Fin n)} {u v : Fin n} (hH : HighExtremal 5 n H) (huv : H.Adj u v)
-    (hD : ∀ K a b, HighExtremalEdgePairs 5 n (K, (a, b)) →
+    (hD : ∀ K a b, (K, (a, b)) ∈ HighExtremalEdgePairs 5 n →
       degreeSumPair (K, (a, b)) ≤ degreeSumPair (H, (u, v)))
     (hA : DistinctSupportsOn H u v (edgeSideASet H u v))
     (hB : DistinctSupportsOn H u v (edgeSideBSet H u v))

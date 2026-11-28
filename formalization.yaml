@@ -1,0 +1,110 @@
+version: "v0.4"
+
+project:
+  name: "The five-colour triangle-forcing threshold from 47 vertices"
+  description: >-
+    For every n ≥ 47, the least edge count that forces a triangle in an n-vertex
+    simple graph with chromatic number at least five is floor((n−6)²/4) + 6.
+    The proof extends Kenta Kitamura’s result from order 80 down to order 47.
+    It constructs a graph with one fewer edge and bounds the edge count of
+    every triangle-free graph in the stated class.
+  authors:
+    - name: Prabhav Agrawal
+      github: prabhavag
+  responsible_maintainers: ["Prabhav Agrawal (prabhavag)"]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C35, 05C15]
+
+sources:
+  - title: "Erdős problem 1011 with five colours"
+    type: formalization
+    id: https://github.com/prabhavag/erdos-1011-five-colour/tree/2dfbb57f2387bd73f4f0798330b1c67131d57828
+    location: Proof/From47.lean
+    relationship: adapts
+    note: >-
+      This repository ports its earlier Lean 4.33.1 proof of the same theorem
+      to a newer Lean release and provides a Mathlib-only statement for Comparator.
+    license: Apache-2.0
+  - title: "Some unsolved problems in graph theory and combinatorial analysis"
+    authors: [Paul Erdős]
+    type: article
+    id: "Combinatorial Mathematics and its Applications (Proc. Conf., Oxford, 1969), 1971, pp. 97–109"
+    location: https://www.erdosproblems.com/1011
+    relationship: background
+    note: "The general question asks for the threshold as a function of the order and chromatic-number bound."
+  - title: "Erdős problem 1011 in Lean"
+    authors: [Kenta Kitamura]
+    type: formalization
+    id: https://github.com/KitaKen1/erdos-1011-lean/tree/c1a089df40579aa3cb1dc3f22c588834691d7176
+    relationship: adapts
+    note: >-
+      Kitamura proved the threshold from order 80 and supplied the extremal edge
+      reduction and support-family inequalities used in the extension.
+    license: Apache-2.0
+
+related_formalizations:
+  - id: https://github.com/KitaKen1/erdos-1011-lean/tree/c1a089df40579aa3cb1dc3f22c588834691d7176
+    relationship: builds-on
+    note: "The proof uses Kitamura’s formal results and credits his development in the repository notice."
+  - id: https://github.com/prabhavag/formal-conjectures/tree/2cc4aad62c1a126b69d5b652439d2e538fca5b92
+    relationship: adapts
+    note: >-
+      The threshold predicate comes from FormalConjectures/ErdosProblems/1011.lean.
+      The extremal construction uses the Formal Conjectures authors’ Mycielski graph module.
+
+status:
+  scope: >-
+    The theorem covers the five-colour case for every order n ≥ 47. The extension
+    covers 47 through 79. Other chromatic bounds and smaller orders lie outside
+    the compared result.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Coding agents developed the extension, searched finite residual graph
+        and support configurations, wrote Lean proofs and certificates, and
+        ran the Lean kernel and axiom checks.
+      prompting_notes: >-
+        Prabhav Agrawal directed the Codex investigation and requested a Lean
+        proof of the finite range below Kitamura’s five-colour result. He
+        accepted responsibility for maintaining the extension.
+  spend_usd: "Not tracked."
+  notes: >-
+    The upstream Kitamura repository separately documents its own use of OpenAI
+    Codex and ChatGPT Astra. The certificate checks in the proof use Lean kernel reduction.
+
+fidelity:
+  divergences: >-
+    The statement specializes the general threshold to chromatic number at least
+    five and n ≥ 47. Natural-number division implements the floor, and Fin n labels
+    the vertices. The statement expands the original forcing predicate in full.
+
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: >-
+    The Lean 4.33.1 development and its Lean 4.37.0-rc1 port both passed a
+    transitive axiom audit of the final theorem. The expanded Challenge predicate
+    was checked for definitional equality with the cited Formal Conjectures
+    threshold. No independent human peer review has been reported.
+
+alignment:
+  namespace: Erdos1011.Five
+  statements:
+    - source: "Five-colour threshold from order 47, Proof/From47.lean"
+      lean: Erdos1011.Five.sharp_triangle_threshold
+      module: Solution
+      status: proved
+      note: "The Solution applies Erdos1011.Five.exact_ge47 after unfolding the threshold predicate."

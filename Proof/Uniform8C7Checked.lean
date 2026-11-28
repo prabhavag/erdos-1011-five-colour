@@ -1,9 +1,13 @@
-import UniformRows
-import Mathlib.Tactic.FinCases
-import Mathlib.Data.Fintype.Fin
+module
+
+public import UniformRows
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Data.Fintype.Fin
 
 /-! Uniform-price certificate for a 7-cycle with 1 isolated vertices.
 Every tight union and every possible largest tight support is checked below. -/
+
+@[expose] public section
 
 namespace Erdos1011.Packing.Uniform.Uniform8C7
 
@@ -15,7 +19,7 @@ def weight (i : Nat) : Nat :=
   let c := (b + (b >>> 4)) &&& 3855
   (c + (c >>> 8)) &&& 255
 
-private def digits : Array Nat := #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 136, 128, 0, 0, 0, 0, 0, 0, 0, 136, 135, 128, 0, 0, 0, 0, 0, 0, 102, 102, 118, 128, 0, 0, 0, 0, 0, 102, 101, 101, 99, 0, 0, 0, 0, 0, 68, 84, 100, 98, 0, 0, 0, 0, 0, 51, 67, 99, 98, 0, 0, 0, 0, 0, 34, 66, 66, 98, 0, 0, 0, 0]
+def digits : Array Nat := #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 136, 128, 0, 0, 0, 0, 0, 0, 0, 136, 135, 128, 0, 0, 0, 0, 0, 0, 102, 102, 118, 128, 0, 0, 0, 0, 0, 102, 101, 101, 99, 0, 0, 0, 0, 0, 68, 84, 100, 98, 0, 0, 0, 0, 0, 51, 67, 99, 98, 0, 0, 0, 0, 0, 34, 66, 66, 98, 0, 0, 0, 0]
 
 def prices (r j : Nat) : Nat × Nat :=
   let p := (digits[r * 9 + j]?).getD 0

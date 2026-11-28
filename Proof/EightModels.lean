@@ -1,12 +1,16 @@
-import Mathlib.Combinatorics.SimpleGraph.Finite
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Finite
 
 /-! Canonical eight-vertex residuals. The first 142 contain the labelled pentagon
 on 0 through 4. The last three consist of the seven-cycle and an eighth vertex
 with zero, one, or two cycle neighbours at cyclic distance two. -/
 
+@[expose] public section
+
 namespace Erdos1011.Extension.EightModels
 
-private def catalogue : Array (ℕ × ℕ × ℕ × ℕ) := #[
+def catalogue : Array (ℕ × ℕ × ℕ × ℕ) := #[
   (0,0,0,0), (0,0,0,1), (0,0,0,3), (0,0,1,0), (0,0,1,1), (0,0,1,2),
   (0,0,1,3), (0,0,1,6), (0,0,5,0), (0,0,5,1), (0,0,5,2), (0,0,5,3),
   (0,0,5,6), (0,1,1,0), (0,1,1,1), (0,1,1,3), (0,1,2,0), (0,1,2,1),

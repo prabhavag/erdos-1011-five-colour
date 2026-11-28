@@ -1,8 +1,12 @@
-import SevenRainbowData
-import SevenModels
+module
+
+public import SevenRainbowData
+public import SevenModels
 
 /-! All eight possible high-chromatic seven-vertex residuals have residual edge count
 plus support surplus at most 21. The branches use proper three-colourings of the residual. -/
+
+@[expose] public section
 
 namespace Erdos1011.Packing.SevenRainbow
 

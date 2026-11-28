@@ -1,9 +1,13 @@
-import Erdos1011R5KernelLean4Web
-import EightModels
-import ResidualColoring
+module
+
+public import R5Kernel.SmallCycleEndpoint
+public import EightModels
+public import ResidualColoring
 
 /-! # An eight-vertex catalogue entry with twelve or more edges admits
 a three-colouring in which every rainbow triple contains an edge. -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension.EightModels
 open SimpleGraph

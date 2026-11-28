@@ -1,11 +1,15 @@
-import UpperInterval
-import SevenConclusion
-import EightDenseCatalogue
-import EightHeptagon
-import EightSparse
-import UniformEightFiveGraph
-import Uniform8C7
-import TenPentagon
+module
+
+meta import R5Kernel.Audit
+
+public import UpperInterval
+public import SevenConclusion
+public import EightDenseCatalogue
+public import EightHeptagon
+public import EightSparse
+public import UniformEightFiveGraph
+public import Uniform8C7
+public import TenPentagon
 
 /-! # The exact five-colour triangle-forcing threshold from order 47
 
@@ -13,6 +17,8 @@ The dense eight-vertex residuals are excluded by explicit three-colourings.
 For the larger residuals, the presence or absence of edges outside an odd
 cycle bounds either the size of an independent support or the residual edges.
 -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension.EightModels
 open SimpleGraph
@@ -80,7 +86,7 @@ open SimpleGraph
 are at most eleven edges and 34 units of support surplus. -/
 theorem eight_upper_47_79 (shape : EightModels.PentagonShape) {n : ℕ} (hn : 47 ≤ n) (hn' : n ≤ 79) {H : SimpleGraph (Fin n)}
     {u v : Fin n} (hH : HighExtremal 5 n H) (huv : H.Adj u v)
-    (hD : ∀ K a b, HighExtremalEdgePairs 5 n (K, (a, b)) →
+    (hD : ∀ K a b, (K, (a, b)) ∈ HighExtremalEdgePairs 5 n →
       degreeSumPair (K, (a, b)) ≤ degreeSumPair (H, (u, v)))
     (hA : DistinctSupportsOn H u v (edgeSideASet H u v))
     (hB : DistinctSupportsOn H u v (edgeSideBSet H u v))

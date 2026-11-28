@@ -1,9 +1,13 @@
-import BinomialRows
-import Mathlib.Tactic.IntervalCases
+module
+
+public import BinomialRows
+public import Mathlib.Tactic.IntervalCases
 
 /-! Certificate prices for compatible families on residuals of sizes nine through
 eleven. Each ten-bit entry stores the two prices for one tight union size and
 one largest-support size. -/
+
+@[expose] public section
 
 namespace Erdos1011.Packing.Uniform
 

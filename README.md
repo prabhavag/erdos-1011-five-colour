@@ -35,10 +35,10 @@ lake exe cache get
 lake build
 ```
 
-The toolchain file selects Lean 4.33.1. The Lake manifest pins Mathlib and
+The toolchain file selects Lean 4.37.0-rc1. The Lake manifest pins Mathlib and
 its dependencies. The Mathlib cache supplies compiled dependencies. Lake
 elaborates the project’s Lean sources, including the finite certificates and
-the vendored upstream proof. The final module checks the theorem’s transitive
+the imported lemmas from Kitamura’s proof. The final module checks the theorem’s transitive
 axioms. Its audit prints
 
 ```text
@@ -47,6 +47,14 @@ R5_KERNEL_PASS Erdos1011.Five.exact_ge47: standard=3, extra=0, sorryAx=0
 
 The three standard axioms are `propext`, `Classical.choice` and `Quot.sound`.
 To repeat the public audit after the build, run `lake env lean Erdos1011Ge47.lean`.
+
+## Statement checked by Comparator
+
+The Challenge states the five-colour case directly in terms of edges, chromatic
+number, and the absence of a triangle. The Solution proves the same statement
+using `Erdos1011.Five.exact_ge47`. The original proof on Lean 4.33.1 is
+available at its immutable revision.
+[Challenge](Challenge.lean) · [Solution](Solution.lean) · [Original proof](https://github.com/prabhavag/erdos-1011-five-colour/tree/2dfbb57f2387bd73f4f0798330b1c67131d57828)
 
 ## Proof outline
 
@@ -61,10 +69,20 @@ finite counting certificates. [Lower bound](Proof/Lower.lean) ·
 [Reduction](Proof/UpperReduction.lean) · [Seven vertices](Proof/SevenConclusion.lean) ·
 [Eight vertices](Proof/EightDenseCatalogue.lean) · [Larger residuals](Proof/ExteriorBudget.lean)
 
+## Registry status
+
+The project includes a Challenge, Solution and manually dispatched mechanical
+preflight for Palomar. Its configuration pins the verification pipeline and
+runs it against the selected commit. [Workflow](.github/workflows/palomar-preflight.yml) ·
+[Submission rules](https://palomar-registry.org/how-to-submit)
+
 ## Sources and AI use
 
-The project includes Kitamura’s unchanged standalone Lean source and the
-Formal Conjectures authors’ Mycielski module and threshold definition.
+The project ports the modules from Kitamura’s extremal reduction that this
+proof uses. From order 76 the local residual bounds hold uniformly as the
+available edge margin grows with the number of vertices. The Mycielski module
+and the threshold definition are adapted from Formal Conjectures.
+[Large-order argument](Proof/UpperInterval.lean)
 The new proof and its finite certificates were developed with OpenAI Codex.
 Kitamura separately reports assistance from OpenAI Codex and ChatGPT Astra on
 the upstream work. The verification described here is Lean kernel checking.

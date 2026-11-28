@@ -1,11 +1,15 @@
-import RainbowFamilies
+module
+
+public import RainbowFamilies
 
 /-! Residual-colouring branches for the eight seven-vertex models. A base-three
 digit gives the colour of each vertex. A branch label is the mask of a support. -/
 
+@[expose] public section
+
 namespace Erdos1011.Packing.SevenRainbow
 
-private def rows0 : Array Node := #[
+def rows0 : Array Node := #[
   ⟨false, 102, [(52, 0), (84, 0), (116, 0)]⟩,
   ⟨false, 210, [(50, 1), (82, 0), (114, 0)]⟩,
   ⟨false, 2127, [(42, 2), (74, 1), (106, 1)]⟩,
@@ -18,7 +22,7 @@ private def rows0 : Array Node := #[
   ⟨false, 2154, [(41, 5), (73, 5), (105, 5)]⟩,
   ⟨false, 1182, [(37, 6), (69, 9), (101, 10)]⟩]
 
-private def rows1 : Array Node := #[
+def rows1 : Array Node := #[
   ⟨true, 1839, [(41, 0), (84, 0)]⟩,
   ⟨true, 696, [(41, 0), (82, 1)]⟩,
   ⟨true, 1425, [(41, 0), (69, 2)]⟩,
@@ -57,7 +61,7 @@ private def rows1 : Array Node := #[
   ⟨false, 1884, [(37, 23), (74, 35)]⟩,
   ⟨false, 1911, [(37, 20), (73, 36)]⟩]
 
-private def rows2 : Array Node := #[
+def rows2 : Array Node := #[
   ⟨true, 1911, [(37, 0)]⟩,
   ⟨false, 1668, [(50, 1), (98, 0), (104, 0), (106, 1), (114, 1)]⟩,
   ⟨true, 2154, [(41, 0)]⟩,
@@ -70,7 +74,7 @@ private def rows2 : Array Node := #[
   ⟨false, 2154, [(41, 9)]⟩,
   ⟨false, 1911, [(37, 10)]⟩]
 
-private def rows3 : Array Node := #[
+def rows3 : Array Node := #[
   ⟨true, 1398, [(42, 0)]⟩,
   ⟨true, 1425, [(41, 1)]⟩,
   ⟨true, 1911, [(37, 2)]⟩,
@@ -79,7 +83,7 @@ private def rows3 : Array Node := #[
   ⟨false, 1425, [(41, 5)]⟩,
   ⟨false, 1911, [(37, 6)]⟩]
 
-private def rows4 : Array Node := #[
+def rows4 : Array Node := #[
   ⟨true, 831, [(52, 0)]⟩,
   ⟨true, 1425, [(41, 1)]⟩,
   ⟨true, 1182, [(37, 2)]⟩,
@@ -90,19 +94,19 @@ private def rows4 : Array Node := #[
   ⟨false, 1425, [(41, 7)]⟩,
   ⟨false, 1182, [(37, 8)]⟩]
 
-private def rows5 : Array Node := #[
+def rows5 : Array Node := #[
   ⟨false, 831, [(52, 0)]⟩,
   ⟨false, 939, [(50, 1)]⟩,
   ⟨false, 1398, [(42, 2)]⟩,
   ⟨false, 1425, [(41, 3)]⟩]
 
-private def rows6 : Array Node := #[
+def rows6 : Array Node := #[
   ⟨false, 2082, [(52, 0), (84, 0), (116, 0)]⟩,
   ⟨false, 696, [(104, 1)]⟩,
   ⟨false, 2154, [(73, 2)]⟩,
   ⟨false, 2127, [(42, 3)]⟩]
 
-private def rows7 : Array Node := #[
+def rows7 : Array Node := #[
   ⟨false, 696, [(104, 0)]⟩,
   ⟨false, 453, [(100, 1)]⟩,
   ⟨false, 2082, [(52, 2)]⟩,

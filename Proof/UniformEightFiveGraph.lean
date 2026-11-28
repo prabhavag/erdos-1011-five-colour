@@ -1,7 +1,12 @@
-import UniformEightFive
-import UniformMasks
+module
+
+meta import R5Kernel.Audit
+public import UniformEightFive
+public import UniformMasks
 
 /-! The uniform-price certificate bounds the support surplus on a pentagon with three isolates. -/
+
+@[expose] public section
 
 namespace Erdos1011.Packing.Uniform.EightFive
 

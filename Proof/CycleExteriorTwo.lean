@@ -1,6 +1,11 @@
-import CycleIncidence
+module
+
+meta import R5Kernel.Audit
+public import CycleIncidence
 
 /-! # An exterior with at most one vertex outside a large independent support -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension
 open SimpleGraph
@@ -40,7 +45,7 @@ theorem cycle_exterior_two_dichotomy {s ℓ : ℕ} (hℓ : 2 ≤ ℓ) (hℓs : �
     intro x hx
     apply Finset.sum_eq_zero
     intro y hy
-    exact if_neg (h x hx y hy)
+    exact ite_eq_right (h x hx y hy)
   have d0 := zero D (fun x hx y hy edge => edge.ne (Finset.card_le_one.mp cardD x hx y hy))
   have k0 := zero K (fun _ hx _ hy edge =>
     ind (Finset.mem_inter.mp hx).2 (Finset.mem_inter.mp hy).2 edge.ne edge)

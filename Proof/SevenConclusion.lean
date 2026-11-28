@@ -1,7 +1,12 @@
-import SevenReduction
-import SevenRainbow
+module
+
+meta import R5Kernel.Audit
+public import SevenReduction
+public import SevenRainbow
 
 /-! # The seven-vertex upper bound for the entire interval from 38 to 79 -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension
 
@@ -15,7 +20,7 @@ theorem seven_certificate_21 : SevenCertificate 21 := by
 order from 38 to 79, including the lower endpoint. -/
 theorem seven_upper_38_79 {n : ℕ} (hn : 38 ≤ n) (hn' : n ≤ 79)
     {H : SimpleGraph (Fin n)} {u v : Fin n} (hH : HighExtremal 5 n H) (huv : H.Adj u v)
-    (hD : ∀ K a b, HighExtremalEdgePairs 5 n (K, (a, b)) →
+    (hD : ∀ K a b, (K, (a, b)) ∈ HighExtremalEdgePairs 5 n →
       degreeSumPair (K, (a, b)) ≤ degreeSumPair (H, (u, v)))
     (hA : DistinctSupportsOn H u v (edgeSideASet H u v))
     (hB : DistinctSupportsOn H u v (edgeSideBSet H u v))

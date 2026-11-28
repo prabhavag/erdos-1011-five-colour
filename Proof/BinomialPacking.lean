@@ -1,5 +1,8 @@
-import BinomialRows
-import UniformPacking
+module
+
+meta import R5Kernel.Audit
+public import BinomialRows
+public import UniformPacking
 
 /-! # A binomial upper bound for the surplus of two families of supports
 
@@ -8,6 +11,8 @@ union, one of the tight union outside its largest tight member, and one of
 that member. Grouping these subsets by cardinality gives the binomial price
 certificate without enumerating labelled graphs or support families.
 -/
+
+@[expose] public section
 
 namespace Erdos1011.Packing.Uniform
 open Finset
@@ -77,7 +82,7 @@ theorem value_le_binomialRow {s α : ℕ} (U : Finset (Finset (Fin s)))
     · have h1 : Disjoint I D := h.mono_right sdiff_subset
       have h2 : Disjoint I J := h.mono_right hJR
       have d0 : (I ∩ D).card = 0 := by rw [disjoint_iff_inter_eq_empty.mp h1, card_empty]
-      simp only [h, if_true, d0, hj.mpr h2, zero_add, true_or]
+      simp only [h, ite_true, d0, hj.mpr h2, zero_add, true_or]
     · obtain ⟨x, hix, hrx⟩ := not_disjoint_iff.mp h
       have pos : 0 < (I ∩ D).card + (I ∩ J).card := by
         by_cases hx : x ∈ J
@@ -87,10 +92,10 @@ theorem value_le_binomialRow {s α : ℕ} (U : Finset (Finset (Fin s)))
           omega
       have admissible : ¬ ((I ∩ D).card + (I ∩ J).card = 0 ∨
           α < (I ∩ O).card + (I ∩ D).card + (I ∩ J).card) := by omega
-      rw [if_neg h, if_neg admissible, ← sz]
+      rw [ite_eq_right h, ite_eq_right admissible, ← sz]
       by_cases hit : Disjoint I J
-      · simp only [if_pos hit, if_pos (hj.mpr hit), D]
-      · simp only [if_neg hit, if_neg (fun hz => hit (hj.mp hz)), D]
+      · simp only [ite_eq_left hit, ite_eq_left (hj.mpr hit), D]
+      · simp only [ite_eq_right hit, ite_eq_right (fun hz => hit (hj.mp hz)), D]
   have selected : U.image parts ⊆ O.powerset ×ˢ (D.powerset ×ˢ J.powerset) := by
     intro p hp
     obtain ⟨I, _, rfl⟩ := mem_image.mp hp

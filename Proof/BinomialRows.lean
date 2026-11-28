@@ -1,6 +1,10 @@
-import Mathlib.Data.Nat.Choose.Sum
+module
+
+public import Mathlib.Data.Nat.Choose.Sum
 
 /-! # Counting the residual price by the sizes of three intersections -/
+
+@[expose] public section
 
 namespace Erdos1011.Packing.Uniform
 

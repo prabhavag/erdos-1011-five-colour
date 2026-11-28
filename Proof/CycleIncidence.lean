@@ -1,7 +1,11 @@
-import Erdos1011R5KernelLean4Web
-import CycleIndependent
+module
+
+public import R5Kernel.Parts.M013
+public import CycleIndependent
 
 /-! # Counting edges incident with a labelled cycle -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension
 open SimpleGraph

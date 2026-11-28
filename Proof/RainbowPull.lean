@@ -1,7 +1,11 @@
-import PullSupports
-import UpperReduction
+module
+
+public import PullSupports
+public import UpperReduction
 
 /-! # Three-colour obstructions on each pulled-back support family -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension
 

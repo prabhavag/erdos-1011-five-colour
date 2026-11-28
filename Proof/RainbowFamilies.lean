@@ -1,7 +1,11 @@
-import PackingSurplus
-import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
+module
+
+public import PackingSurplus
+public import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
 
 /-! Bounding the support surplus by the rainbow supports forced by residual colourings. -/
+
+@[expose] public section
 
 namespace Erdos1011.Packing.SevenRainbow
 
@@ -145,7 +149,7 @@ theorem check_sound {H : SimpleGraph (Fin 7)} [DecidableRel H.Adj] {A B U : Fami
       · exact rescue_sound hA hB hAB hX hY he h
       · exact rescue_sound hA hB hAB hX hY he h
     · let n := nodes[ix - 1]?.getD default
-      simp only [check, if_neg hi, Bool.and_eq_true, decide_eq_true_eq] at hc
+      simp only [check, ite_eq_right hi, Bool.and_eq_true, decide_eq_true_eq] at hc
       obtain ⟨⟨hproper, hall⟩, hchildren⟩ := hc
       let c : H.Coloring (Fin 3) := ⟨paint n.colour, fun {i j} hij ↦ hproper i j hij⟩
       by_cases right : n.right = true
@@ -153,14 +157,14 @@ theorem check_sound {H : SimpleGraph (Fin 7)} [DecidableRel H.Adj] {A B U : Fami
         obtain ⟨p, hp, hmask⟩ := hall J (hB hJB) hJ
         have hnext := List.all_eq_true.mp hchildren p hp
         change (if n.right then _ else _) = true at hnext
-        rw [if_pos right] at hnext
+        rw [ite_eq_left right] at hnext
         apply ih hX _ hnext
         exact Finset.insert_subset (hmask ▸ hJB) hY
       · obtain ⟨J, hJA, hJ⟩ := hrA c
         obtain ⟨p, hp, hmask⟩ := hall J (hA hJA) hJ
         have hnext := List.all_eq_true.mp hchildren p hp
         change (if n.right then _ else _) = true at hnext
-        rw [if_neg right] at hnext
+        rw [ite_eq_right right] at hnext
         apply ih _ hY hnext
         exact Finset.insert_subset (hmask ▸ hJA) hX
 

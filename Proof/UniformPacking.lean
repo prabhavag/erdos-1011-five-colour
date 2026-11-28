@@ -1,7 +1,11 @@
-import PackingSurplus
+module
+
+public import PackingSurplus
 
 /-! Two uniform prices for a largest tight support and the remaining vertices of
 the tight union in a minimal support family. -/
+
+@[expose] public section
 
 namespace Erdos1011.Packing.Uniform
 

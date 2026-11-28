@@ -1,5 +1,7 @@
-import EightRepresentation
-import EightModelEdges
+module
+
+public import EightRepresentation
+public import EightModelEdges
 
 /-! # Dense eight-vertex pentagon models
 
@@ -7,6 +9,8 @@ Each labelled residual either has at most eleven edges, contains a triangle,
 or is isomorphic to one of the dense canonical models. Only 525 triangle-free
 assignments require an isomorphism check.
 -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension.EightModels
 open SimpleGraph

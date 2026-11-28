@@ -13,11 +13,16 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import Mathlib
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+public import Mathlib.Combinatorics.SimpleGraph.Clique
 
 /-! The definition and its docstring are excerpted from Formal Conjectures at
-commit `2cc4aad62c1a126b69d5b652439d2e538fca5b92`. The import was changed to
-`Mathlib` for this standalone project. -/
+commit `2cc4aad62c1a126b69d5b652439d2e538fca5b92`. The module imports the Mathlib graph colouring
+and clique definitions directly for this standalone project. -/
+
+@[expose] public section
 
 namespace Erdos1011
 open SimpleGraph

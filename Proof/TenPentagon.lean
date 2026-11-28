@@ -1,11 +1,16 @@
-import CycleExteriorTwo
-import ExteriorBudget
+module
+
+meta import R5Kernel.Audit
+public import CycleExteriorTwo
+public import ExteriorBudget
 
 /-! # A ten-vertex residual graph containing a pentagon
 
 Among the five exterior vertices, an independent set of four forces all exterior
 edges to share the remaining vertex. The two exterior dichotomies give three
 possible pairs of edge and independence bounds. -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension
 

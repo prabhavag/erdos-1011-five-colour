@@ -1,4 +1,6 @@
-import Erdos1011R5KernelLean4Web
+module
+
+public import R5Kernel.Probes.S11C5CanonicalDefinitions
 
 /-!
 # Independent sets in a cycle with isolated vertices
@@ -6,6 +8,8 @@ import Erdos1011R5KernelLean4Web
 The successor of every chosen cycle vertex lies outside an independent set. Rotation
 is injective, so at most half of the cycle vertices belong to the set.
 -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension
 

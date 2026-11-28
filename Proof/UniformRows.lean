@@ -1,6 +1,10 @@
-import Mathlib.Data.Nat.Notation
+module
+
+public import Mathlib.Data.Nat.Notation
 
 /-! Numerical rows for uniform singleton and largest-support prices. -/
+
+@[expose] public section
 
 namespace Erdos1011.Packing.Uniform
 

@@ -1,7 +1,11 @@
-import Erdos1011R5KernelLean4Web
-import EightModels
+module
+
+public import R5Kernel.SmallCycleEndpoint
+public import EightModels
 
 /-! # Encoding a triangle-free pentagon extension on eight vertices -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension.EightModels
 open SimpleGraph

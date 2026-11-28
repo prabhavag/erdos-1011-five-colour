@@ -6,23 +6,24 @@ The full license is included in LICENSE.
 Kenta Kitamura, erdos-1011-lean
 https://github.com/KitaKen1/erdos-1011-lean
 Source revision c1a089df40579aa3cb1dc3f22c588834691d7176.
-Vendor/Erdos1011R5KernelLean4Web.lean is the unchanged file
-lean4web/Erdos1011R5KernelLean4Web.lean at that revision.
-SHA-256 33214237de69bdf664c0082ea20e05531a85c74093096a1bc2ff3c9f3e69363e.
-The upstream project proves the threshold from order 80 and supplies the
-extremal reduction and finite support bounds used in this extension.
+Vendor/R5Kernel adapts the modules of lean-r5/R5Kernel needed for this
+proof. The port introduces Lean module headers and visibility declarations,
+adapts lemmas to Lean 4.37.0-rc1 and its Mathlib, and retains the parts used
+here. Vendor/Erdos1011R5KernelLean4Web.lean re-exports the selected modules.
+The original project proves the threshold from order 80. Its extremal
+reduction and support lemmas are used in this extension.
 
 The Formal Conjectures Authors, Formal Conjectures
 https://github.com/google-deepmind/formal-conjectures/pull/8398
 Source revision 2cc4aad62c1a126b69d5b652439d2e538fca5b92.
 https://github.com/prabhavag/formal-conjectures/tree/2cc4aad62c1a126b69d5b652439d2e538fca5b92
 Vendor/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Mycielski.lean is
-the unchanged source FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Mycielski.lean.
-SHA-256 982d2599ebaa9ac542afe00a394d4c11651a26716fdf26e1a9673be9d43ec63c.
+adapted from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Mycielski.lean
+with import and proof adjustments for this Mathlib release.
 Proof/Thresholds.lean reproduces only the definition Erdos1011.thresholds and
 its docstring from FormalConjectures/ErdosProblems/1011.lean at that revision.
 Its imports and surrounding module documentation are adapted for this package.
 
 Mathlib is supplied by Lake under Mathlib’s own license. The pinned Mathlib
-revision is 0df444a360eaa60ab8c11dca51a86af692955474.
+revision is e62b985f6c61653ebb17cb81d85565022fb1103d.
 https://github.com/leanprover-community/mathlib4

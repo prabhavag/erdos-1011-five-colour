@@ -1,5 +1,7 @@
-import SevenDense
-import SevenPentagon
+module
+
+public import SevenDense
+public import SevenPentagon
 
 /-!
 # The eight possible seven-vertex residual models
@@ -8,6 +10,8 @@ Every pentagon extension on seven labelled vertices is checked. A triangle or
 an explicit colouring excludes a pattern. Each remaining pattern comes with a
 permutation sending one of eight labelled graphs onto it.
 -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension.SevenModels
 

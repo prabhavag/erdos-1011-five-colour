@@ -1,7 +1,11 @@
-import PullSupports
-import UpperReduction
+module
+
+public import PullSupports
+public import UpperReduction
 
 /-! # Transporting a bound for independent supports to a labelled residual -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension
 open SimpleGraph
@@ -10,7 +14,7 @@ open SimpleGraph
 The allowed supports can use the independent sets of this graph. -/
 theorem upper_of_labelled_residual {n s q : ℕ} {H : SimpleGraph (Fin n)} {u v : Fin n}
     (hH : HighExtremal 5 n H) (huv : H.Adj u v)
-    (hD : ∀ K a b, HighExtremalEdgePairs 5 n (K, (a, b)) →
+    (hD : ∀ K a b, (K, (a, b)) ∈ HighExtremalEdgePairs 5 n →
       degreeSumPair (K, (a, b)) ≤ degreeSumPair (H, (u, v)))
     (hA : DistinctSupportsOn H u v (edgeSideASet H u v))
     (hB : DistinctSupportsOn H u v (edgeSideBSet H u v))

@@ -1,4 +1,7 @@
-import Erdos1011R5KernelLean4Web
+module
+
+meta import R5Kernel.Audit
+public import R5Kernel.Parts.M033
 
 /-!
 # Upper-bound reduction for Erdős problem 1011
@@ -10,9 +13,10 @@ edge consists of the vertices adjacent to neither endpoint.
 This uses the extremal-edge, six-vertex classification and support-surplus results in
 Kenta Kitamura's formalization at commit
 [`c1a089d`](https://github.com/KitaKen1/erdos-1011-lean/tree/c1a089df40579aa3cb1dc3f22c588834691d7176/lean-r5).
-In that checkout's `lean-r5` directory, build `R5Kernel.Parts.M033` with Lake and run
-`lake env lean /absolute/path/to/UpperReduction.lean`.
+The vendored module `R5Kernel.Parts.M033` supplies these lemmas.
 -/
+
+@[expose] public section
 
 namespace Erdos1011
 
@@ -86,7 +90,7 @@ theorem exists_residual_seven_to_eleven_of_counterexample {n : ℕ}
     (hbad : (n - 6) ^ 2 / 4 + 5 < edgeCount G) :
     ∃ (H : SimpleGraph (Fin n)) (u v : Fin n),
       HighExtremal 5 n H ∧ H.Adj u v ∧
-      (∀ K a b, HighExtremalEdgePairs 5 n (K, (a, b)) →
+      (∀ K a b, (K, (a, b)) ∈ HighExtremalEdgePairs 5 n →
         degreeSumPair (K, (a, b)) ≤ degreeSumPair (H, (u, v))) ∧
       DistinctSupportsOn H u v (edgeSideASet H u v) ∧
       DistinctSupportsOn H u v (edgeSideBSet H u v) ∧
@@ -118,7 +122,7 @@ bound. Charging intersecting pairs on the right preserves negative support surpl
 theorem upper_of_residual_certificates {n : ℕ}
     (certificate : ∀ (H : SimpleGraph (Fin n)) [DecidableRel H.Adj] (u v : Fin n),
       HighExtremal 5 n H → H.Adj u v →
-      (∀ K a b, HighExtremalEdgePairs 5 n (K, (a, b)) →
+      (∀ K a b, (K, (a, b)) ∈ HighExtremalEdgePairs 5 n →
         degreeSumPair (K, (a, b)) ≤ degreeSumPair (H, (u, v))) →
       DistinctSupportsOn H u v (edgeSideASet H u v) →
       DistinctSupportsOn H u v (edgeSideBSet H u v) →

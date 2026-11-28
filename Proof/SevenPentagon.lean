@@ -1,5 +1,7 @@
-import Erdos1011R5KernelLean4Web
-import ResidualColoring
+module
+
+public import R5Kernel.SmallCycleEndpoint
+public import ResidualColoring
 
 /-!
 # A pentagon in every seven-vertex high-chromatic residual
@@ -9,6 +11,8 @@ contains an edge. A chord of a seven-cycle creates either a triangle or a
 pentagon. Consequently a triangle-free graph requiring five colours has a
 pentagon in every seven-vertex residual.
 -/
+
+@[expose] public section
 
 namespace Erdos1011.Extension
 
@@ -41,7 +45,7 @@ theorem pentagon_in_seven {n : ℕ} {G : SimpleGraph (Fin n)} {u v : Fin n}
     (hG : HighChromaticTriangleFree 5 n G) (huv : G.Adj u v)
     (hs : (residualSet G u v).ncard = 7) :
     ∃ f : Fin 7 ↪ Fin n, Set.range f = residualSet G u v ∧
-      ∀ {i j}, five.Adj i j → G.Adj (f i) (f j) := by
+      ∀ {i j}, (Erdos1011.cycleGraph 7 5).Adj i j → G.Adj (f i) (f j) := by
   classical
   obtain ⟨ℓ, hlo, hhi, ho, f, hr, hcycle⟩ := kernel_high_five_spanning_odd_cycle hG huv hs
   obtain ⟨m, hm⟩ := ho
