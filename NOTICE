@@ -1,7 +1,8 @@
 Erdős problem 1011, five colours and orders at least 47
 
 The following sources are redistributed under the Apache License, Version 2.0.
-The full license is included in LICENSE.
+The full license is included in LICENSE. The local Proof/ and Vendor/ paths
+below are relative to results/erdos-1011-five-colour/lean/.
 
 Kenta Kitamura, erdos-1011-lean
 https://github.com/KitaKen1/erdos-1011-lean

@@ -103,7 +103,7 @@ review:
 alignment:
   namespace: Erdos1011.Five
   statements:
-    - source: "Five-colour threshold from order 47, Proof/From47.lean"
+    - source: "Five-colour threshold from order 47, results/erdos-1011-five-colour/lean/Proof/From47.lean"
       lean: Erdos1011.Five.sharp_triangle_threshold
       module: Solution
       status: proved
